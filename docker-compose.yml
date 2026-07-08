@@ -1,0 +1,72 @@
+services:
+
+  # ── Weaviate vector database ───────────────────────────────────────────────
+  weaviate:
+    image: semitechnologies/weaviate:1.27.3
+    container_name: icu-weaviate
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    volumes:
+      - ./vector_db:/var/lib/weaviate
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+      PERSISTENCE_DATA_PATH: "/var/lib/weaviate"
+      DEFAULT_VECTORIZER_MODULE: "none"
+      ENABLE_MODULES: ""
+      OPENAI_APIKEY: "${OPENAI_API_KEY}"
+      # Custom base URL for UFL OpenAI endpoint
+      OPENAI_BASE_URL: "${OPENAI_BASE_URL:-https://api.openai.com}"
+      CLUSTER_HOSTNAME: "node1"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/v1/.well-known/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ── FastAPI backend ────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: icu-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data_source:/app/data_source:ro   # read-only clinical data
+      - ./icu_memory.db:/app/icu_memory.db  # persistent SQLite
+    environment:
+      OPENAI_API_KEY:  "${OPENAI_API_KEY}"
+      OPENAI_BASE_URL: "${OPENAI_BASE_URL:-https://api.openai.com}"
+      WEAVIATE_URL:    "http://weaviate:8080"
+      JWT_SECRET:      "${JWT_SECRET:-change-this-in-production}"
+      LANGCHAIN_TRACING_V2: "${LANGCHAIN_TRACING_V2:-false}"
+      LANGCHAIN_API_KEY:    "${LANGCHAIN_API_KEY:-}"
+      LANGCHAIN_PROJECT:    "icu-cds-agent"
+    depends_on:
+      - weaviate
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ── React frontend (Nginx) ─────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+    container_name: icu-frontend
+    restart: unless-stopped
+    ports:
+      - "3001:80"
+    depends_on:
+      - api
+
+networks:
+  default:
+    name: icu-network

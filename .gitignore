@@ -1,0 +1,93 @@
+# -------------------------
+# Python
+# -------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment files
+.env
+.env.*
+!.env.example   # keep example env
+
+# Bytecode cache
+*.cache/
+
+# -------------------------
+# Build / Packaging
+# -------------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# -------------------------
+# Logs & Debug
+# -------------------------
+*.log
+logs/
+debug.log
+
+# -------------------------
+# IDE / Editor
+# -------------------------
+.vscode/
+.idea/
+*.swp
+
+# -------------------------
+# OS Junk
+# -------------------------
+.DS_Store
+Thumbs.db
+
+# -------------------------
+# Docker
+# -------------------------
+# Ignore local Docker artifacts
+docker-compose.override.yml
+docker-compose.local.yml
+
+# -------------------------
+# Frontend
+# -------------------------
+frontend/node_modules/
+frontend/.cache/
+frontend/dist/
+frontend/build/
+
+# -------------------------
+# Databases / Vector DB
+# -------------------------
+*.db
+vector_db/
+icu_memory.db
+
+# -------------------------
+# Cache / Temp
+# -------------------------
+tmp/
+temp/
+*.tmp
+
+# -------------------------
+# Reports / Generated Files
+# -------------------------
+report/
+*.pdf
+*.html
+
+# -------------------------
+# Project-specific
+# -------------------------
+data_source/
+demo/
+query

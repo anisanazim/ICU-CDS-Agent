@@ -1,0 +1,39 @@
+# ── Core LLM & Agent ───────────────────────────────────────────────
+langchain>=0.2.0
+langchain-openai>=0.1.0
+langchain-community>=0.2.0
+langgraph>=0.1.0
+openai>=1.30.0
+
+# ── Vector DB ──────────────────────────────────────────────────────
+weaviate-client>=4.5.0
+
+# ── Web search ─────────────────────────────────────────────────────
+duckduckgo-search>=6.0.0
+ddgs>=7.0.0
+
+# ── Document loaders ───────────────────────────────────────────────
+pymupdf>=1.24.0          # PDF (fitz)
+python-docx>=1.1.0       # DOCX
+openpyxl>=3.1.0          # XLSX
+Pillow>=10.0.0            # PNG image generation
+
+# ── API ────────────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-jose[cryptography]>=3.3.0
+PyJWT>=2.8.0
+bcrypt>=4.1.0
+python-multipart>=0.0.9   # OAuth2 form parsing
+
+# ── Evaluation ─────────────────────────────────────────────────────
+ragas>=0.1.9
+datasets>=2.19.0
+sentence-transformers>=2.7.0
+
+# ── Utilities ──────────────────────────────────────────────────────
+pydantic>=2.7.0
+python-dotenv>=1.0.0
+
+# ── Data generation (dev only) ─────────────────────────────────────
+fpdf2>=2.7.0
